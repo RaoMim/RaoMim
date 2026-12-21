@@ -13,8 +13,3 @@
 <p>
   <img src="https://skillicons.dev/icons?i=flutter,dart,kotlin,java,androidstudio,ts,js,nodejs,python,aws,firebase,linux,git" alt="skills" />
 </p>
-
-### Stats
-<p>
-  <img src="https://streak-stats.demolab.com?user=RaoMim" alt="streak" />
-</p>
