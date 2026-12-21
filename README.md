@@ -16,9 +16,5 @@
 
 ### Stats
 <p>
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=RaoMim&show_icons=true&count_private=true" alt="stats" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs?username=RaoMim&layout=compact" alt="top languages" />
-</p>
-<p>
   <img src="https://streak-stats.demolab.com?user=RaoMim" alt="streak" />
 </p>
