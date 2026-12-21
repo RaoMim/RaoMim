@@ -13,3 +13,9 @@
 <p>
   <img src="https://skillicons.dev/icons?i=flutter,dart,kotlin,java,androidstudio,ts,js,nodejs,python,aws,firebase,linux,git" alt="skills" />
 </p>
+
+### GitHub activity
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="generated/stats-dark.svg" />
+  <img src="generated/stats-light.svg" alt="GitHub activity, private repositories included" />
+</picture>
