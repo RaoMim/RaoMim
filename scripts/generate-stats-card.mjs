@@ -108,19 +108,21 @@ const cardThemes = {
 function renderStatsCardSvg(stats, languages, theme) {
   const colors = cardThemes[theme];
   const width = 820;
-  const height = 230;
-  // GitHub returns most private work only as restrictedContributionsCount, with no split into
-  // commits / PRs / reviews, so per-type rows would read near zero. Show only totals that are true.
+  const height = 250;
+  // With the owner's own `repo` token GitHub itemises private work, so the per-type rows are real.
+  // With a weaker token it returns private work only as restrictedContributionsCount: then that
+  // lump gets its own row instead of reading as zero commits.
   const statRows = [
     ["Total contributions", stats.totalContributions],
-    ["In private repositories", stats.privateContributions],
-    ["Repositories worked on", stats.repositoryCount],
-    ["Of which private", stats.privateRepositoryCount],
-    ["Current streak", `${stats.currentStreak} days`],
-    ["Longest streak", `${stats.longestStreak} days`],
+    ["Commits", stats.totalCommits],
+    ["Pull requests", stats.totalPullRequests],
+    ["Code reviews", stats.totalReviews],
+    ...(stats.restrictedContributions > 0 ? [["Private, not itemised", stats.restrictedContributions]] : []),
+    ["Repositories worked on", `${formatNumber(stats.repositoryCount)} (${formatNumber(stats.privateRepositoryCount)} private)`],
+    ["Current / longest streak", `${stats.currentStreak} / ${stats.longestStreak} days`],
   ];
   const statsMarkup = statRows.map(([label, value], row) => {
-    const y = 72 + row * 26;
+    const y = 70 + row * 24;
     const shown = typeof value === "number" ? formatNumber(value) : value;
     return `<text x="25" y="${y}" class="label">${escapeXml(label)}</text><text x="330" y="${y}" class="value" text-anchor="end">${escapeXml(shown)}</text>`;
   }).join("");
@@ -170,7 +172,10 @@ const sumOf = (field) => yearlyTotals.reduce((sum, year) => sum + year[field], 0
 const stats = {
   displayName: viewer.name || viewer.login,
   totalContributions: yearlyTotals.reduce((sum, year) => sum + year.contributionCalendar.totalContributions, 0),
-  privateContributions: sumOf("restrictedContributionsCount"),
+  totalCommits: sumOf("totalCommitContributions"),
+  totalPullRequests: sumOf("totalPullRequestContributions"),
+  totalReviews: sumOf("totalPullRequestReviewContributions"),
+  restrictedContributions: sumOf("restrictedContributionsCount"),
   repositoryCount: repositories.length,
   privateRepositoryCount: repositories.filter((repository) => repository.isPrivate).length,
   ...computeStreaks(allDays),
